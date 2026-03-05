@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lung Cancer Checker</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 60px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Lung Cancer Risk Checker</h2>
+
+    <p>Enter 1 (No) or 2 (Yes)</p>
+
+    <input type="number" id="smoking" min="1" max="2" placeholder="Smoking">
+    <input type="number" id="alcohol" min="1" max="2" placeholder="Alcohol">
+    <input type="number" id="peer" min="1" max="2" placeholder="Peer">
+
+    <br><br>
+    <button onclick="checkRisk()">Check</button>
+
+    <div id="result"></div>
+
+    <script>
+        function checkRisk() {
+            let s = parseInt(document.getElementById("smoking").value);
+            let a = parseInt(document.getElementById("alcohol").value);
+            let p = parseInt(document.getElementById("peer").value);
+
+            let values = [s, a, p];
+
+            if (values.includes(NaN) || values.some(v => v !== 1 && v !== 2)) {
+                document.getElementById("result").innerText = "Please enter only 1 or 2.";
+                return;
+            }
+
+            let count1 = values.filter(v => v === 1).length;
+            let count2 = values.filter(v => v === 2).length;
+
+            if (count2 === 3) {
+                document.getElementById("result").innerText = "Confirmed Lung Cancer.";
+            } 
+            else if (count1 === 3) {
+                document.getElementById("result").innerText = "No Lung Cancer.";
+            } 
+            else if (count1 > count2) {
+                document.getElementById("result").innerText = 
+                    "Probability → 1: 66% , 2: 33%";
+            } 
+            else if (count2 > count1) {
+                document.getElementById("result").innerText = 
+                    "Probability → 2: 66% , 1: 33%";
+            }
+        }
+    </script>
+
+</body>
+</html>
